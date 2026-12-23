@@ -1,0 +1,17 @@
+# Render free-tier web service. Render injects PORT; the binary binds HTTP
+# /health + /metrics there (health checks) and the cache protocol on CACHE_PORT.
+services:
+  - type: web
+    name: forgecache
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CACHE_PORT
+        value: "6380"
+      - key: MAX_ENTRIES
+        value: "50000"
+      - key: WAL_PATH
+        value: /tmp/forgecache.wal
+      - key: FSYNC
+        value: always

@@ -2,6 +2,8 @@
 
 A thread-safe, sharded in-memory cache server in C++17 — LRU eviction, per-key TTL, write-ahead-log durability, and a Redis-flavoured TCP line protocol. Zero external dependencies: standard library + POSIX sockets only.
 
+**Benchmark report:** https://vishnubabu-dev.github.io/forgecache/
+
 **Problem:** applications re-query the database for hot data on every request. forgecache sits in front of that path and serves hot keys from RAM in sub-microsecond time, survives restarts via WAL replay, and exposes hit-rate/eviction metrics so cache behaviour is observable instead of guessed.
 
 ## Architecture
@@ -9,7 +11,7 @@ A thread-safe, sharded in-memory cache server in C++17 — LRU eviction, per-key
 ```mermaid
 flowchart LR
     C1[TCP clients] -->|line protocol| TP[Bounded thread pool<br/>8 workers]
-    HC[Render health check] -->|HTTP /health /metrics| HTTP[HTTP responder<br/>PORT env]
+    HC[Health check] -->|HTTP /health /metrics| HTTP[HTTP responder<br/>PORT env]
     TP --> EX[Executor<br/>parse + WAL-first writes]
     EX --> S0[Shard 0<br/>mutex + hash map + LRU list]
     EX --> S1[Shard 1]

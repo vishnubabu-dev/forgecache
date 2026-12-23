@@ -13,7 +13,7 @@ button{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8
 </style></head><body>
 <h1>forgecache — benchmark report</h1>
 <p>Thread-safe sharded LRU cache server in C++17 (TTL, WAL persistence, TCP protocol, metrics).
-<a href="https://github.com/itsvishnu-lol/forgecache">Source on GitHub</a> · by Vishnu Babu, SRM KTR CSE '29</p>
+<a href="https://github.com/vishnubabu-dev/forgecache">Source on GitHub</a> · by Vishnu Babu, SRM KTR CSE '29</p>
 <div class="card"><div class="big">1.63M ops/sec</div>
 <p>16 shards, 8 threads, p50 0.47µs, p99 29.57µs, hit rate 0.848 — <b>2.86×</b> the single-lock baseline at identical hit rate.</p>
 <button onclick="show(8)">8 threads</button> <button onclick="show(4)">4 threads</button>
@@ -28,7 +28,7 @@ p99 includes hypervisor/scheduler noise; treat as upper bound. Reproduce: <code>
 <tr><td>1 shard</td><td>4</td><td>697,966</td><td>0.97</td><td>23.10</td><td>0.847</td></tr>
 <tr><td>16 shards</td><td>4</td><td>1,625,343</td><td>0.47</td><td>8.33</td><td>0.847</td></tr></table>
 <p class="muted">Single-shard throughput drops 4→8 threads (lock convoying); sharded stays flat at the 4-vCPU ceiling.
-Full analysis in <a href="https://github.com/itsvishnu-lol/forgecache/blob/main/docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</p></div>
+Full analysis in <a href="https://github.com/vishnubabu-dev/forgecache/blob/main/docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</p></div>
 <script>
 const D={8:[["1 shard",570310,"slow"],["16 shards",1630554,""]],4:[["1 shard",697966,"slow"],["16 shards",1625343,""]]};
 function show(t){const m=Math.max(...D[t].map(r=>r[1]));
